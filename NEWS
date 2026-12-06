@@ -1,3 +1,7 @@
+# 1.13.1-rc1
+
+* Update the upstream Mammoth base to 1.13.1.
+
 # 1.13.1
 
 * Clearer error message when XML document is missing root element.
@@ -5,6 +9,21 @@
 * Escape HTML tag and entity characters in Markdown writer. This avoids some
   cases where source documents could inject arbitrary HTML into the converted
   document.
+
+# 1.13.0-rc2
+
+* Update the CLI to argparse 3.
+* Publish the library, CLI, browser bundles and documentation in the npm package.
+
+# 1.13.0-rc1
+
+* Preserve compound list labels, custom numbering formats and start overrides.
+* Preserve text alignment, table alignment, font family and font size in HTML.
+* Convert Word equations to MathML in HTML and readable text in plain-text and
+  Markdown exports.
+* Render previews for embedded OLE objects, using a labelled icon when a preview
+  is unavailable.
+* Add optional header and footer conversion in the library and CLI.
 
 # 1.13.0
 

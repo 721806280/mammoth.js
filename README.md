@@ -51,7 +51,7 @@ The easiest way to try out mammoth is to use the web demo:
 
 ## Installation
 
-    npm install mammoth
+    npm install @xm721806280/mammoth@rc
 
 ## Other supported platforms
 
@@ -76,6 +76,8 @@ For instance:
     mammoth document.docx output.html
 
 If no output file is specified, output is written to stdout instead.
+
+Use `--include-headers-footers` to include headers and footers in the output.
 
 The output is an HTML fragment, rather than a full HTML document, encoded with UTF-8.
 Since the encoding is not explicitly set in the fragment,
@@ -126,7 +128,7 @@ For instance:
 In node.js and the browser, mammoth can be required in the usual way:
 
 ```javascript
-var mammoth = require("mammoth");
+var mammoth = require("@xm721806280/mammoth");
 ```
 
 Alternatively, you may use the standalone JavaScript file `mammoth.browser.js`,
@@ -135,7 +137,7 @@ This uses any loaded module system.
 For instance, when using CommonJS:
 
 ```javascript
-var mammoth = require("mammoth/mammoth.browser");
+var mammoth = require("@xm721806280/mammoth/mammoth.browser");
 ```
 
 If no module system is found,
@@ -152,7 +154,7 @@ See the [Security](#security) section for more information.
 To convert an existing .docx file to HTML, use `mammoth.convertToHtml`:
 
 ```javascript
-var mammoth = require("mammoth");
+var mammoth = require("@xm721806280/mammoth");
 
 mammoth.convertToHtml({path: "path/to/document.docx"})
     .then(function(result){
@@ -193,7 +195,7 @@ For instance, if paragraphs with the style name `Section Title` should be conver
 and paragraphs with the style name `Subsection Title` should be converted to `h2` elements:
 
 ```javascript
-var mammoth = require("mammoth");
+var mammoth = require("@xm721806280/mammoth");
 
 var options = {
     styleMap: [
@@ -256,7 +258,7 @@ This behaviour can be changed by adding a style mapping for `b`.
 For instance, to wrap bold text in `<em>` tags:
 
 ```javascript
-var mammoth = require("mammoth");
+var mammoth = require("@xm721806280/mammoth");
 
 var options = {
     styleMap: [
@@ -273,7 +275,7 @@ This behaviour can be changed by adding a style mapping for `i`.
 For instance, to wrap italic text in `<strong>` tags:
 
 ```javascript
-var mammoth = require("mammoth");
+var mammoth = require("@xm721806280/mammoth");
 
 var options = {
     styleMap: [
@@ -291,7 +293,7 @@ For instance, suppose that a source document uses underlining for emphasis.
 The following will wrap any explicitly underlined source text in `<em>` tags:
 
 ```javascript
-var mammoth = require("mammoth");
+var mammoth = require("@xm721806280/mammoth");
 
 var options = {
     styleMap: [
@@ -308,7 +310,7 @@ This behaviour can be changed by adding a style mapping for `strike`.
 For instance, to wrap strikethrough text in `<del>` tags:
 
 ```javascript
-var mammoth = require("mammoth");
+var mammoth = require("@xm721806280/mammoth");
 
 var options = {
     styleMap: [
@@ -326,7 +328,7 @@ add a style mapping for `comment-reference`.
 For instance:
 
 ```javascript
-var mammoth = require("mammoth");
+var mammoth = require("@xm721806280/mammoth");
 
 var options = {
     styleMap: [
@@ -386,6 +388,9 @@ Converts the source document to HTML.
 
   * `ignoreEmptyParagraphs`: by default, empty paragraphs are ignored.
     Set this option to `false` to preserve empty paragraphs in the output.
+
+  * `includeHeadersAndFooters`: by default, headers and footers are not included in the output.
+    Set this option to `true` to include them at the start and end of the output.
 
   * `idPrefix`:
     a string to prepend to any generated IDs,
